@@ -1,12 +1,26 @@
-import {Camera, CheckCircle2, Target} from 'lucide-react'
+"use client";
 
-const OutcomePage = ({
-  results,
-  onRestart,
-}: {
-  results: any[];
+export const dynamic = "force-dynamic";
+
+import { Camera, CheckCircle2, Target } from "lucide-react";
+
+type OutcomePageProps = {
+  results?: any[];
   onRestart: () => void;
-}) => {
+};
+
+const OutcomePage = ({ results, onRestart }: OutcomePageProps) => {
+  // ✅ Build-time & runtime safety
+  if (!results || results.length === 0) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-900">
+        <p className="text-slate-400 text-lg">
+          No simulation results available.
+        </p>
+      </div>
+    );
+  }
+
   const avgScore = Math.round(
     results.reduce(
       (sum, r) =>
@@ -114,4 +128,4 @@ const OutcomePage = ({
   );
 };
 
-export default OutcomePage
+export default OutcomePage;
